@@ -20,6 +20,7 @@ Before making changes:
 - Do not invent missing contracts.
 - Do not rewrite files unnecessarily.
 - Update affected documentation.
+- Apply the mandatory risk-proportionate Security Gate defined in `00_PROJECT_RULES.md`; record evidence and release blockers in the active task or acceptance record.
 - Update handoff before ending the cycle.
 
 ## Required AI response format

@@ -149,9 +149,79 @@ Review for:
 
 If the system handles money, stock, reservations, scheduling, logistics status, or any shared resource, concurrency must be treated as a first-class risk.
 
+## Security by design and Security Gate
+
+Security is a cross-cutting AISDD requirement, not a final hardening phase or an optional maturity layer.
+
+**Every implementation cycle must assess security impact before changes and record a Security Gate before acceptance/publication.** The depth is proportional to risk, exposure and the consequences of failure, not the size of the codebase or the adoption kit. A documentation-only or isolated cosmetic change may record a brief scope assessment and justified non-applicability of technical controls. A small application handling sensitive data may require substantial verification. No additional document, paid tool, second AI subscription or technology stack is universally required.
+
+### Security in the specification
+
+Before implementation, establish the affected assets and data sensitivity, trust boundaries, actors and permitted actions, credible abuse cases, deployment environments, failure behavior and security acceptance criteria. Consider the actual user journey and relevant latency, usability, reliability and cost constraints. Do not silently weaken security or existing contracts to meet performance goals; measure alternatives. If a critical security requirement or authorization is missing, apply MISSING INFO to the affected unsafe action. Safe investigation and unrelated authorized work may continue, but release remains blocked until the applicable requirement is satisfied.
+
+### Risk and minimum scope
+
+| Risk | Typical scope (examples, not automatic classification) | Minimum evidence |
+|---|---|---|
+| Low | Isolated presentation or documentation change, no changed trust boundary or sensitive data flow | Confirm scope, review relevant diff/configuration and applicable checks; justify exclusions. |
+| Elevated | New external input, dependency, integration, data flow or exposed functionality | Identify threats and required controls; run relevant positive and negative checks in controlled environment; verify affected existing contracts. |
+| High | Authentication or authorization, sensitive data, administrative operations, destructive changes, public exposure of privileged services, high-impact deployment or migration | Explicit trust/permission matrix and abuse cases; verify effective backend and data controls, negative tests, environment separation and failure behavior; obtain qualified independent review and human release authorization. |
+
+Risk may be raised after implementation or review; reevaluate the gate. Unknown critical exposure cannot be categorized as low risk. Independent review can be performed by a qualified human or another AI with appropriate evidence and human accountability; it is not proof on its own.
+
+### Applicable control families
+
+Select controls based on scope and threats. Use existing project acceptance and test artifacts.
+
+| ID | Control family | Examples of required evidence when applicable |
+|---|---|---|
+| SG-01 | Identity, authentication, sessions and authorization | Verify backend enforcement for each affected action, role and resource. Test anonymous, invalid, expired/revoked and insufficient-permission cases. UI visibility is not authorization. |
+| SG-02 | Data isolation and privacy | Verify tenant/user/environment scope, least privilege, storage access, collection/retention and backup exposure; test cross-boundary denial. |
+| SG-03 | Secrets and supply chain | Inspect changed files/configuration and relevant history/artifacts for secrets; verify scoped credentials, dependency provenance and appropriate vulnerability checks. Never put secret values in evidence; handle detected exposure as an incident. |
+| SG-04 | Input, output, integration and file boundaries | Validate format, size and domain rules; use safe queries and context-appropriate output encoding; restrict uploads, outbound destinations and unsafe execution. Test invalid input and abuse cases. |
+| SG-05 | Configuration, release and failure behavior | Check target environment and access boundaries, secure defaults, failure handling, concurrency/replay/rate constraints where relevant; do not invoke state-changing live operations merely to test them. |
+| SG-06 | Security logging, integrity and recovery | Verify sensitive-data redaction, accountable events, relevant alerting, integrity checks and recoverability; avoid restoring known-vulnerable releases. |
+| SG-07 | AI-specific boundaries | When applicable, treat model output and external content as untrusted, test prompt injection and unauthorized tool actions; restrict privileges and validate outputs. |
+
+Use [OWASP Top 10:2025](https://top10.owasp.org/2025/) as an awareness reference and [OWASP ASVS 5.0.0](https://asvs.owasp.org/) as a web application verification reference. Choose domain-specific standards for mobile, desktop, embedded, infrastructure or other systems where appropriate. AISDD does not claim certification or full ASVS compliance from this checklist. Pin any selected standard/version and applicable requirements in the project.
+
+### Gate decisions
+
+Record each applicable check's ID, requirement, required/advisory classification, outcome, evidence reference (revision or change identity, environment, method and result), and limitation. No raw credentials, private datasets or sensitive logs in public artifacts. An assertion that a check was done is not evidence; use actual review findings, test output or another suitable verifiable record.
+
+| Outcome | Meaning |
+|---|---|
+| PASS | The defined control was verified for the stated scope. |
+| FAIL | Evidence shows that the control is not satisfied. |
+| NOT RUN | A defined check has not been executed. |
+| BLOCKED | Necessary access, environment, evidence or decision is unavailable. |
+| NOT APPLICABLE | A particular control does not apply; provide the scope-based reason. |
+
+The overall Security Gate is mandatory, even if all technical checks are genuinely NOT APPLICABLE. Overall PASS requires documented scope and evidence for required applicable controls; the overall gate itself cannot be waived as NOT APPLICABLE. Required FAIL, NOT RUN or BLOCKED prevents acceptance as release-ready and publication. A known critical exposure or unverified critical control cannot be waived. A noncritical residual risk may be accepted only if the control is genuinely advisory, with explicit human owner/approval, rationale, compensating measures, expiry or review date and remediation task. Never reclassify a required control merely to obtain PASS. Keep the actual outcome visible; risk acceptance is not a passing test.
+
+The gate applies before distribution, deployment or enabling access to sensitive systems, including exposed previews; a restricted review artifact or isolated synthetic test is not a production release. If review branches themselves expose real data or run privileged code, protect them before creation. Verify the identity of the candidate and target. After deployment, verify the published revision separately; pre-release tests do not establish operational acceptance.
+
+### Urgent containment
+
+Confirmed serious exposure can be fast-tracked as its own authorized, bounded task. Do not wait for the entire audit. Define minimum safety checks and blast radius, use safe evidence, verify the containment, and choose a secure forward-fix or recovery path. If deployment is blocked, record the blocker and consider independently authorized reversible containment. Never silently disable required checks, run destructive probes in production, disclose secrets, or restore a known vulnerable release. Human authorization remains necessary for release or sensitive operational changes.
+
+### Compact record (Core-compatible)
+
+```text
+Security scope: <changed behavior, assets and boundaries>
+Risk: <low / elevated / high, rationale>
+Required checks: <ID, expected result, actual outcome, evidence>
+Excluded controls: <reason>
+Residual risk: <none or owner/approval/expiry and action>
+Security Gate: PASS / FAIL / NOT RUN / BLOCKED
+Release: permitted by security gate only / blocked; separate human decision
+```
+
+Keep this in the active task, acceptance record and short handoff using references rather than duplicate text. Add a dedicated security document only if useful. Existing quality and regression requirements still apply; the Security Gate never substitutes for them.
+
 ## Security guardrails
 
-Before using or deploying AI-generated code, verify:
+Use these practical checks when applicable to the Security Gate:
 
 - no secrets, passwords, API keys, or tokens are hardcoded;
 - secrets are stored in environment variables or a proper secret manager;
@@ -228,7 +298,7 @@ Before treating an AI-assisted change as production-ready, confirm:
 - [ ] Acceptance checks were defined and executed.
 - [ ] Automated tests were added or the lack of tests was documented.
 - [ ] Manual regression checklist was run when needed.
-- [ ] Security-sensitive data was reviewed.
+- [ ] Security Gate passed for the exact candidate and intended exposure; required checks have evidence and exclusions have reasons.
 - [ ] User input and AI input boundaries were reviewed.
 - [ ] Performance assumptions were reviewed against realistic data volume.
 - [ ] Data/privacy implications were documented.

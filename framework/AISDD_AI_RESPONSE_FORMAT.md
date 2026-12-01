@@ -40,6 +40,8 @@ List possible regressions or impacts.
 
 State whether acceptance checks passed, failed, or were not run.
 
+For every implementation cycle, report Security Gate status (PASS / FAIL / NOT RUN / BLOCKED), the risk and scope, applicable check results and evidence references, reasons for NOT APPLICABLE controls, and any release blocker. Distinguish implemented, validated and published states. Required failed or unverified security controls block publication. Keep low-risk reports concise and never disclose secrets. See [Engineering Guardrails](../docs/ENGINEERING_GUARDRAILS.md#security-by-design-and-security-gate).
+
 ## Updated handoff
 
 Provide a short continuation summary suitable for `docs/07_HANDOFF.md`.

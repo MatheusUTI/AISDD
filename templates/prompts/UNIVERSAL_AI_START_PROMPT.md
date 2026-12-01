@@ -9,8 +9,8 @@ Before changing anything:
 3. Execute only one task.
 4. Do not invent missing files, entities, endpoints, tables, contracts, or business rules.
 5. Preserve existing functionality.
-6. Update affected documentation.
-7. Update `docs/07_HANDOFF.md`.
+6. Define security scope and risk before implementation; execute and record the applicable Security Gate in `00_PROJECT_RULES.md` before acceptance/publication. Required failed or unverified checks block release.
+7. Update affected documentation and `docs/07_HANDOFF.md`.
 
 Every response must include:
 

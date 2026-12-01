@@ -9,6 +9,7 @@ Rules:
 - Do not rewrite full files unnecessarily.
 - Do not change architecture unless explicitly required.
 - Preserve existing contracts.
+- Apply the security assessment and mandatory Security Gate in `docs/00_PROJECT_RULES.md`; record evidence and block publication if required controls fail or remain unverified.
 - Update affected documentation.
 - Update `docs/07_HANDOFF.md`.
 

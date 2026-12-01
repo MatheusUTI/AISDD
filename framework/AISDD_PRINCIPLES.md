@@ -42,6 +42,8 @@ Documentation governs development.
 
 Conversation does not govern development.
 
+Security requirements and trust boundaries must be considered in the specification, and every implementation cycle must record the applicable [Security Gate](../docs/ENGINEERING_GUARDRAILS.md#security-by-design-and-security-gate) before acceptance or publication. Evidence depth is proportional to risk; security is not an optional adoption layer.
+
 ## P7 — Explicit uncertainty
 
 AI output must separate facts, assumptions, unknowns, and risks.
