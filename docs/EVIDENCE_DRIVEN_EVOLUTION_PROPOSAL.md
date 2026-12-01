@@ -58,3 +58,36 @@ Record baseline and after values: documentation mismatch rate on sampled asserti
 
 ## 8. Open decisions
 Exact canonical wording and gate severity policy, adoption-tier mapping, evidence format, automation scope, audit cadence, version and migration strategy are pending M0 and human review. The principle of security from specification and gate before publication is an approved direction; detailed implementation remains pending. No private audit content is published here.
+
+## 9. Consolidated conceptual alignment — 2026-12-01
+
+The project owner approved the conceptual direction following a second critical review round. This supersedes the pending conceptual alignment above, not the pending M0 compatibility review, implementation, pilot or release approval. No new framework version is declared. The framework remains vendor-, stack- and tool-independent; project-specific commands, database controls, hosting and file conventions belong to local implementation profiles, not universal AISDD requirements.
+
+### Five proposed pillars
+- **Specification:** outcomes, requirements, domain invariants, architecture, security, non-functional constraints and acceptance.
+- **Execution:** bounded incremental work, explicit ownership, contract preservation and controlled changes.
+- **Verification:** actual evidence, Quality Gate, Security Gate and risk-based independent review.
+- **Continuity:** verified current state, traceability, concise handoff and separated history.
+- **Governance:** human responsibility, debt, risk, publication and safe recovery.
+
+### CMAR — Cross-Model Adversarial Review (provisional name)
+Independent initial review against the same pinned snapshot and scope; then evidence-backed counterarguments, a bounded reply round, consolidation of consensus/disagreement/unknowns, objective verification and human decision. Agreement between models is not proof. Default to one reply round; extend only when new material evidence justifies it. Stop when material disagreements are resolved, converted into objective checks or explicitly recorded as unresolved decisions. Never force consensus, disclose sensitive project information, or delay urgent containment solely to finish review. A qualified independent human reviewer may substitute for a second model. Low-risk isolated changes need not use CMAR; substantial modules should consider it; architecture changes, authentication changes, high-risk data migrations and full audits require an independent review under the proposed risk policy. Exact thresholds and adoption-tier mapping remain for M0/M4.
+
+### Evidence classification (proposed E0–E5)
+| Level | Meaning |
+|---|---|
+| E0 | Hypothesis/inference, not verified |
+| E1 | Direct static code/configuration/document observation |
+| E2 | Reproduction in isolated controlled environment |
+| E3 | Integrated validation of effective application behavior/contracts |
+| E4 | Verification of the actually published revision |
+| E5 | Operational observation and acceptance in real usage |
+These labels describe the evidence supporting a particular claim, not an automatic confidence score or a guarantee of safety. Record revision, environment, method, result, limitations and references; evidence can coexist across levels and higher levels do not replace relevant lower-level checks. Require appropriate evidence for each risk and claim, not E5 for every change. Mark inaccessible or unexecuted checks honestly.
+
+### Gate and recovery refinements
+Minimum applicable security and quality gates precede the first corrective publication, not merely the end of a remediation phase. Post-publication smoke checks are distinct from pre-publication gates. Required failures or missing critical evidence block publication. Urgent confirmed critical risks receive a fast track with scoped authorization, minimum evidence, containment and safe recovery; do not wait for the entire audit. A nominally read-only HTTP method does not establish absence of side effects; inspect behavior and use isolated fixtures/mocks for state-changing routes. Avoid expensive live diagnostic execution without explicit authorization and bounded impact. Preserve valid test coverage, not merely a green count. Verify effective behavior rather than enforce arbitrary line counts, percentage reductions or unsupported claims of complete documentation consistency.
+
+### Sequencing
+Consolidate decisions first. The private pilot's critical-risk triage and containment must not wait for framework M0–M6 completion. M0 reviews the full existing methodology for overlap, contradictions, simplification and enforcement; M1–M4 specify and test the gates, evidence levels, memory reconciliation, architecture and CMAR; M5 measures outcomes and adoption effort; M6 reconciles canonical docs/templates/tools/translations and proposes a release for human approval. Preserve the simple onboarding path. No private source findings or identifiable operational details are part of this public proposal.
+
+**Proposed guiding statement:** Specification guides. Evidence substantiates. Governance protects. Memory enables evolution.
