@@ -28,3 +28,35 @@ Engineering Guardrails already recommends security, privacy, concurrency, perfor
  
 ## Acceptance and risks
 PASS E1 for core source inspection and initial inventory; NOT RUN for scripts/tests; remaining M0 coverage incomplete. Key risks: documentation multiplication, rigid tooling lock-in, conflating implementation evidence with desired behavior, forcing extensive evidence on harmless changes, and unverified claims of methodological causation. Do not force paid tools or universal stack-specific commands. Pilot measurements must record baseline, denominator and adoption cost. Urgent security containment in private projects must not wait for M0.
+
+## M0.2 — Templates, prompts and adoption compatibility (2026-12-01)
+E1: all 23 template files reviewed at canonical main 76051bef32bdec88b8ec765918dad5c69120a09f (README + 13 docs + 9 prompts). Adoption/entrypoint and Portuguese guides inspected, with longer guide review focused on relevant sections. M0.2 mapping complete; residual full editorial review of longer guides remains for M0.4/M6. No framework rules changed.
+
+| Artifact(s) | Preserve | Proposed adaptation |
+|---|---|---|
+| START_HERE + 00_PROJECT_RULES | Minimal entrypoint, invariants and boundaries | Refer to one canonical response/workflow contract; compact gate requirement and risk escalation, never require all advanced files for simple adoption. |
+| 01_PRODUCT_SPEC + 02_ARCHITECTURE | Domain rules, modules, contracts and boundaries | Stable requirement IDs, non-functional constraints, trust boundaries, data sensitivity, ownership and dependencies when applicable. |
+| 03_CURRENT_STATE + 07_HANDOFF | Real state and brief continuation | Pinned revision, verified evidence, implemented/tested/deployed/accepted distinctions, current vs historical separation. 20-line recommendation remains guidance, not a universal enforcement threshold. |
+| 04_NEXT_TASK + 05_ACCEPTANCE_CHECKS | One executable task and explicit criteria | Coherent bounded package, risk, impacted contracts, tests/evidence and release boundaries; criteria must have an outcome beyond checkbox presence. |
+| 06_DECISIONS_LOG + 08_KNOWN_ISSUES | Chronological ADRs and issue register | Add evidence, decision owner and supersession; severity, status, dependency and mitigation for debt; link external tracker instead of duplication. |
+| 09_FILE_INDEX | Operational map | Active ownership, source vs generated artifacts, relevant entrypoints; automate drift signals selectively rather than enumerating every trivial file. |
+| 10_TEST_CHECKLIST + 11_TEST_STRATEGY | Smoke, feature, regression and honest validation | Effective behavior, negative tests, environment and fixtures; explicit gate outcomes, failure and N/A rules, representative workload. |
+| UNIVERSAL_AI_START + TASK_EXECUTION + STARTER_ADOPTION | Scope, minimal context, preservation | One canonical behavior contract. Short prompts reference it instead of reproducing rules; apply minimum security/quality gate even in Core, scaled by risk; MISSING INFO blocks affected unsafe work only. |
+| HANDOFF | Compact continuity | Snapshot revision/status, evidence refs, open risk and next package. |
+| AUDIT | Independent compliance review | Audit semantic claims against code/tests, not merely file existence; pin snapshot, record evidence levels, scope and limitations; add optional CMAR protocol for high-risk review. |
+| RECOVERY_MODE | Read-only factual first snapshot | Support recovery for projects already using AISDD as well; distinguish read methods from side effects, urgent containment path with approval, baseline metrics and verified states. |
+| REFACTOR | Safe extraction, avoid unneeded rewrites | Require effective contract/parity evidence and recovery plan; file-size warnings not forced splits. |
+| PROBLEM_FIRST + PROJECT_DEFINITION_WIZARD | Adaptive interviewing, user reality, no premature coding | Discover exposure, sensitive data, forbidden outcomes, performance and verification naturally; no premature technical jargon. Wizard currently asks five initial questions despite Interview Mode's max three for experienced users; reconcile and avoid redundant questionnaire. |
+| templates/README | Template navigation | Point explicitly to Core vs Starter vs Recovery; avoid mandatory copy-all and sync canonical prompt references. |
+
+### Adoption and documentation reconciliation
+- Core Kit = START_HERE plus four populated artifacts. Starter copies full templates but populates Core first. Safety and Engineering layers currently read as optional when project grows; distinguish minimum applicable gates (all implementation cycles) from additional documents and automation (risk/maturity). Keep checks in existing task/acceptance/handoff when sufficient.
+- Standard and Mature Kits: add evidence and controls by risk/exposure, not line count or number of sessions; advanced automation, independent review, telemetry and retention policies where justified. A tiny project handling sensitive data may still need strong security.
+- Recovery guidance currently says projects not started with AISDD; generalize trigger to loss of verified continuity even in existing AISDD projects. Recovery snapshot is read-only; urgent fixes are separately authorized packages.
+- Quick Start, Getting Started, How to Adopt, Problem-First, Interview Mode, Project Definition, docs/README, Documentation Guide and Working with Multiple AIs: preserve roles and navigation, align terminology and canonical links; add independent review vs parallel implementation distinction. Do not force CMAR for simple tasks.
+- Portuguese README currently uses Definition/Starter/Standard/Mature terms while Portuguese adoption packages and canonical English packages include Core and Recovery. Align entrypoints in M6 without requiring full translation.
+- Canonical docs mention 12_ENGINEERING_GUARDRAILS in root README structure while templates/docs and Standard Kit list 00–11 only; decide in M0.4 whether existing guide reference suffices, avoid mandatory duplicate file.
+- Keep workflow simple: one bounded package, minimum relevant evidence, next safe task. Stronger controls should replace duplicated instructions and reduce ambiguity, not expand token overhead unconditionally.
+
+### Status
+M0.1 and M0.2 mapping recorded. M0.3 scripts/examples/tutorials/governance and M0.4 consolidated gap matrix remain pending. No normative AISDD changes or release; tests not run for this documentation-only review. M0.2 did not establish full semantic consistency of all longer guides, examples or translations. No private project data included.
