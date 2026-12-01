@@ -83,3 +83,30 @@ No new mandatory dependency, agent framework or paid provider. A minimal Core pr
 
 ### M0.3 status
 Static gap mapping complete for scripts, tutorial/governance files and sampled example content. NOT RUN for tool behavior and metrics; exact fixture execution and full editorial/sample expansion remain validation tasks. M0.4 will consolidate preserve/update/new/retire decisions and acceptance, including all proposed principles, evidence levels and CMAR. No normative edits or release yet.
+
+## M0.4 — Consolidated compatibility decisions (2026-12-01)
+The earlier example sample was expanded: all 52 skeleton files have 13 distinct blob SHAs (each repeated in four example folders); all 13 unique contents were read. This confirms four identical generic skeletons, not four validated software examples. Longer adoption guides and FAQ were inspected by relevant sections. M0 is a completed static compatibility mapping, not proof of implementation correctness, full editorial reconciliation or empirical validation. License and attribution unchanged.
+
+| Proposal | Decision | Canonical owner and implementation | Acceptance evidence |
+|---|---|---|---|
+| E01 verified repository memory | UPDATE | Manifesto, principles, current-state and evidence references (M3) | Current/deployed/accepted states distinguished; conflicting source/doc claims reported, not silently reconciled. |
+| E02 current truth vs history | UPDATE | NEXT_TASK, HANDOFF, maintenance and index (M3) | One bounded active package, historical decisions and evidence linked separately; no arbitrary mandatory line limit. |
+| E03 traceability | UPDATE | Task/acceptance/product spec, response format (M2/M3) | Requirement, impacted code/contracts, relevant checks and evidence linked; optional detail scales with risk. |
+| E04 security gate | NEW enforceable rule using existing guidance | Workflow, guardrails, task/acceptance, response format (M1) | Low/high-risk examples; server-side authorization/secret/privacy checks when relevant; missing critical evidence blocks release. Emergency containment cannot silently bypass mandatory minimum safeguards. |
+| E05 quality gate | NEW enforceable rule using existing checks | Workflow, test strategy, acceptance, response format (M2) | Failed required test blocks; existing failing tests remain visible, preserved or explicitly replaced with equivalent behavior coverage; effective integration checks as applicable. |
+| E06 architecture | UPDATE | File growth, architecture, refactor and ownership (M4) | Demonstrate detection of ambiguous ownership/overrides; safe extraction and contract parity; no universal line counts or stack commands. |
+| E07 independent review | UPDATE | Multi-AI guidance, audit/recovery and CMAR (M4) | Same snapshot, initially independent findings, bounded counterarguments, evidence and unresolved decisions; independent human allowed. |
+| E08 release/recovery | NEW workflow capability | Workflow and engineering guardrails (M4) | Separate pre-release gates, release identity, post-release checks and incident-safe recovery; no automatic rollback to known exposure. |
+| E09 debt | UPDATE | Known issues, ADRs and governance (M4) | Stable findings, severity, owner/status, risk acceptance and traceability; no automatic deletion. |
+| E10 operational and nonfunctional behavior | UPDATE | Product/architecture/guardrails/metrics (M1/M2/M5) | Relevant workload, latency, correctness, cost and user experience measured; no invented gains. |
+| E0–E5 | NEW classification | Anti-hallucination and response format (M2) | Evidence level per claim with source/revision/environment, method, limits; no automatic confidence score. |
+| Five pillars | ORGANIZE, not rewrite | Manifesto/navigation (M6) | Map existing P1–P10 without silently renumbering or weakening; concise onboarding preserved. |
+| CMAR | NEW named protocol, provisional | Independent review and governance (M4) | Default one reply round, stop conditions; no model lock-in, no forced consensus, confidentiality. |
+| Redundant prompts and skeleton examples | MERGE or RELABEL, no deletion yet | Templates, examples, adoption and translation (M6) | Existing entrypoints remain functional; no placeholder claimed as tested case; no duplicate authoritative rule. |
+| Scripts | UPDATE incrementally | Profile-aware checks, safe init, drift detection (M3/M6) | Synthetic fixtures and reproducible tests; no overwrites or falsely green checks; no mandatory dependency. |
+
+### Decision order and dependency
+M1 security-by-specification plus proportionate Security Gate first. M2 Quality Gate, traceability and evidence classification. M3 verified memory and lightweight checks. M4 architecture, CMAR, debt, release and recovery governance. M5 measured pilot across multiple task types; M6 reconcile canonical documentation, templates, scripts, translations and changelog, then propose version and migration for human approval. Each is a bounded work package with explicit acceptance, no parallel normative rules. For urgent confirmed exposure in a private project, execute scoped containment independently rather than wait for this roadmap.
+
+### M0 exit and next task
+PASS E1: inventory, core, templates, relevant guides, all unique skeleton docs, tooling and governance mapped; E0/E1 only for proposed effectiveness. NOT RUN: script behavior, end-to-end examples, cross-AI continuation and pilot measurements. M0 static mapping completed; M1 next. Full editorial/link reconciliation and validation remain M6/M5 responsibilities. No new version, no normative changes yet. Preserve current license, human governance, minimum context, progressive adoption, vendor/stack independence and existing valid contracts. Do not publicize private pilot evidence.
