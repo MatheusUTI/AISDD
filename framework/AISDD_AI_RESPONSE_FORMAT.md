@@ -26,7 +26,7 @@ List assumptions adopted during the task.
 
 List missing information.
 
-If critical information is missing, do not proceed. Answer:
+If critical information is missing, stop the affected unsafe action and record the blocker. Identify it with:
 
 ```txt
 MISSING INFO

@@ -39,7 +39,7 @@ Every implementation response must contain:
 
 ## Missing information rule
 
-If critical information is missing, answer:
+If critical information is missing, block the affected unsafe action or release, report the missing information and identify it with:
 
 ```txt
 MISSING INFO

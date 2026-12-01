@@ -30,6 +30,8 @@ Fill only these files first:
 | `docs/07_HANDOFF.md` | Short continuity summary |
 | `docs/09_FILE_INDEX.md` | Map of important files |
 
+Before the first implementation cycle, record security scope/risk and applicable checks in the active task. The [Security Gate](ENGINEERING_GUARDRAILS.md#security-by-design-and-security-gate) is mandatory before publication even in Core. Existing AISDD projects can merge the security rules into their current project rules and task record without overwriting documentation or copying extra files.
+
 Then start the AI with:
 
 ```txt

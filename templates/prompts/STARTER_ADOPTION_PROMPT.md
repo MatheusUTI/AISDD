@@ -29,7 +29,7 @@ Follow the universal AISDD behavior:
 - update docs/07_HANDOFF.md before finishing;
 - use the standard AISDD response format.
 
-If critical information is missing, answer only:
+If critical information is missing, stop the affected unsafe action or release, record the blocker, and identify it with:
 
 MISSING INFO
 ```

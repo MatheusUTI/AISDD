@@ -32,7 +32,7 @@ Every response must include:
 
 ## Updated handoff
 
-If critical information is missing, answer only:
+If critical information is missing, stop the affected unsafe action or release, record the blocker, and identify it with:
 
 ```txt
 MISSING INFO
