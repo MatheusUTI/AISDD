@@ -33,7 +33,7 @@ If critical information is missing, the AI must answer:
 MISSING INFO
 ```
 
-The AI may proceed only when the missing information is not critical and the assumption is explicitly documented.
+The affected unsafe implementation or release must stop. State the missing critical information and its impact without inventing a substitute. Safe read-only investigation or another explicitly authorized independent action may continue when it does not depend on the missing information. For noncritical missing information, proceed only with an explicit assumption when relevant.
 
 ## Critical vs assumable information
 
@@ -43,7 +43,7 @@ Use this calibration:
 
 | Type | Meaning | AI behavior |
 |---|---|---|
-| Critical | Missing information could cause wrong behavior, broken contracts, data loss, security risk, or major rework | Stop with `MISSING INFO` |
+| Critical | Missing information could cause wrong behavior, broken contracts, data loss, security risk, or major rework | Stop the affected unsafe action with `MISSING INFO`; record the blocker |
 | Assumable | A reasonable default can be chosen and changed later with low risk | Proceed and document the assumption |
 | Cosmetic | Preference-level detail with little functional impact | Choose a simple default and document only if relevant |
 

@@ -20,6 +20,7 @@ Before making changes:
 - Do not invent missing contracts.
 - Do not rewrite files unnecessarily.
 - Update affected documentation.
+- Apply the mandatory risk-proportionate Security Gate defined in `00_PROJECT_RULES.md`; record evidence and release blockers in the active task or acceptance record.
 - Update handoff before ending the cycle.
 
 ## Required AI response format
@@ -38,7 +39,7 @@ Every implementation response must contain:
 
 ## Missing information rule
 
-If critical information is missing, answer:
+If critical information is missing, block the affected unsafe action or release, report the missing information and identify it with:
 
 ```txt
 MISSING INFO

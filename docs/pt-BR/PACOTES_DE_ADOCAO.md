@@ -50,7 +50,7 @@ Preencha só:
 | `07_HANDOFF.md` | Resumo curto para a próxima sessão |
 | `09_FILE_INDEX.md` | Arquivos principais e responsabilidades |
 
-Pare aqui se isso já resolver sua dor.
+Pare aqui se isso já resolver sua dor. Todos os pacotes aplicam o [Security Gate obrigatório e proporcional ao risco](../ENGINEERING_GUARDRAILS.md#security-by-design-and-security-gate). No Core, registre os controles aplicáveis, evidências e bloqueios na tarefa e no handoff existentes. Não é necessário criar um documento extra; riscos elevados exigem validação mais profunda, independentemente do tamanho do projeto.
 
 ## Starter Kit
 

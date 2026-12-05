@@ -24,11 +24,12 @@ Follow the universal AISDD behavior:
 - one task only;
 - no invented files, entities, endpoints, tables, contracts, schemas, or business rules;
 - preserve existing behavior;
+- apply the Security Gate in `docs/00_PROJECT_RULES.md` with evidence and risk-proportionate depth;
 - update affected documentation;
 - update docs/07_HANDOFF.md before finishing;
 - use the standard AISDD response format.
 
-If critical information is missing, answer only:
+If critical information is missing, stop the affected unsafe action or release, record the blocker, and identify it with:
 
 MISSING INFO
 ```

@@ -37,6 +37,8 @@ Comece com:
 
 Deixe os outros arquivos com `TODO` até que eles sejam necessários.
 
+Antes da implementação, registre risco e controles de segurança aplicáveis na tarefa. O [Security Gate](../ENGINEERING_GUARDRAILS.md#security-by-design-and-security-gate) é obrigatório antes da publicação, inclusive no Core. Em projetos AISDD existentes, incorpore as regras de segurança aos documentos atuais sem sobrescrevê-los nem exigir arquivos adicionais.
+
 ### 3. Use um prompt inicial
 
 ```txt
@@ -91,9 +93,9 @@ Para cada tarefa:
 
 1. Atualize `04_NEXT_TASK.md`.
 2. Peça para a IA executar a tarefa.
-3. Revise o resultado.
+3. Revise o resultado e registre o Security Gate com evidências; controles obrigatórios não verificados bloqueiam publicação.
 4. Atualize `07_HANDOFF.md`.
-5. Faça commit.
+5. Faça commit. Publique somente com os controles obrigatórios verificados e autorização.
 
 ## Promessa principal
 

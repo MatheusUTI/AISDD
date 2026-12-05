@@ -57,7 +57,7 @@ Use when:
 - you do not want a documentation phase;
 - you are testing AISDD for the first time.
 
-Stop here if this is enough.
+Stop here if this is enough. All kits apply the [mandatory risk-proportionate Security Gate](ENGINEERING_GUARDRAILS.md#security-by-design-and-security-gate); Core records it in existing task/handoff files. Escalate controls for risk, not merely project size.
 
 ## Starter Kit
 

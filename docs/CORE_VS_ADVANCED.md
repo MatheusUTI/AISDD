@@ -52,7 +52,10 @@ Every AI cycle should also preserve:
 - minimum necessary context;
 - no silent invention;
 - explicit `FACTS`, `ASSUMPTIONS`, `UNKNOWNS`, and `RISKS`;
+- mandatory risk-proportionate Security Gate before acceptance/publication, with evidence in the active task/handoff;
 - updated handoff before the cycle ends.
+
+The [Security Gate](ENGINEERING_GUARDRAILS.md#security-by-design-and-security-gate) is not optional. Additional documents and automation remain optional by risk and need, not project size.
 
 ## Safety layer
 

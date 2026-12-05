@@ -26,7 +26,7 @@ List assumptions adopted during the task.
 
 List missing information.
 
-If critical information is missing, do not proceed. Answer:
+If critical information is missing, stop the affected unsafe action and record the blocker. Identify it with:
 
 ```txt
 MISSING INFO
@@ -39,6 +39,8 @@ List possible regressions or impacts.
 ## Acceptance status
 
 State whether acceptance checks passed, failed, or were not run.
+
+For every implementation cycle, report Security Gate status (PASS / FAIL / NOT RUN / BLOCKED), the risk and scope, applicable check results and evidence references, reasons for NOT APPLICABLE controls, and any release blocker. Distinguish implemented, validated and published states. Required failed or unverified security controls block publication. Keep low-risk reports concise and never disclose secrets. See [Engineering Guardrails](../docs/ENGINEERING_GUARDRAILS.md#security-by-design-and-security-gate).
 
 ## Updated handoff
 
