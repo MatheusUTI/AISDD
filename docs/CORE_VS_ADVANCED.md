@@ -137,3 +137,7 @@ Start with Core.
 Add the next layer only when the project pain requires it.
 
 AISDD should reduce chaos, not create ceremony.
+
+## Optional agent tooling pilot
+
+[Graphify, RTK and Ponytail](AI_TOOLING_PILOT.md) may be evaluated as local, optional aids for context retrieval, terminal output and minimal changes. They do not replace Core artifacts, evidence, or the acceptance gate; no tool or vendor is required.

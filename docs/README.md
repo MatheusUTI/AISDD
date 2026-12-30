@@ -32,3 +32,7 @@ AISDD turns AI conversations into lasting software project memory.
 
 - [`pt-BR/README.md`](pt-BR/README.md) — Brazilian Portuguese entrypoint
 - [`pt-BR/QUICK_START.md`](pt-BR/QUICK_START.md) — Brazilian Portuguese quick start
+
+## Optional context-efficiency pilot
+
+- [Graphify, RTK and Ponytail adoption pattern](AI_TOOLING_PILOT.md) — optional, unbenchmarked advanced tooling; not a Core requirement.
